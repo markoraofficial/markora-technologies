@@ -1,0 +1,6 @@
+{
+  "name": "MARKORA",
+  "description": "MARKORA — Pakistan's modern online shopping marketplace featuring curated watches, handcrafted footwear, fragrances, electronics, and leather craft in PKR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

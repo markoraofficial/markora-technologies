@@ -1,0 +1,410 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated MARKORA user profile with server-protected role and loyalty balances.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "city": { "type": "string", "maxLength": 64 },
+        "area": { "type": "string", "maxLength": 80 },
+        "defaultAddress": { "type": "string", "maxLength": 320 },
+        "joinedDate": { "type": "string", "maxLength": 40 },
+        "role": { "type": "string", "enum": ["Buyer", "Seller", "Admin"] },
+        "status": { "type": "string", "enum": ["Active", "Suspended"] },
+        "rewardPoints": { "type": "number" },
+        "referralCode": { "type": "string", "maxLength": 40 },
+        "referralCount": { "type": "number" },
+        "ordersCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "status", "rewardPoints", "createdAt"]
+    },
+    "UserAddress": {
+      "title": "UserAddress",
+      "description": "Saved Pakistan city and area delivery address owned by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "streetAddress": { "type": "string", "minLength": 4, "maxLength": 240 },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["label", "fullName", "phone", "city", "area", "streetAddress", "isDefault"]
+    },
+    "SellerPublic": {
+      "title": "SellerPublic",
+      "description": "Public multi-vendor storefront metadata visible to marketplace shoppers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 64 },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Pending", "Active", "Rejected", "Suspended"] },
+        "rating": { "type": "number" },
+        "totalSales": { "type": "number" },
+        "followers": { "type": "number" },
+        "joinedDate": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "city", "area", "category", "verified", "status"]
+    },
+    "SellerPrivateKyc": {
+      "title": "SellerPrivateKyc",
+      "description": "Restricted seller KYC identity and PKR payout details readable only by owner and Admin.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "cnicOrNtn": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "payoutMethod": { "type": "string", "enum": ["Bank IBAN", "JazzCash", "Easypaisa"] },
+        "payoutAccount": { "type": "string", "minLength": 5, "maxLength": 64 },
+        "contactPhone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "contactEmail": { "type": "string", "format": "email", "maxLength": 200 },
+        "shopAddress": { "type": "string", "maxLength": 240 },
+        "submittedAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "ownerUid", "cnicOrNtn", "payoutMethod", "payoutAccount", "contactPhone"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace listing mapped to one of the 26 canonical Pakistani categories and a verified seller.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerOwnerUid": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "brand": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 64 },
+        "categoryLabel": { "type": "string", "maxLength": 80 },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "pricePKR": { "type": "number" },
+        "originalPricePKR": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "stockCount": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "trending": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "flashDeal": { "type": "boolean" },
+        "soldCount": { "type": "number" },
+        "tag": { "type": "string", "maxLength": 48 },
+        "image": { "type": "string", "maxLength": 400 },
+        "svgArt": { "type": "string", "maxLength": 32 },
+        "variants": { "type": "array" },
+        "description": { "type": "string", "maxLength": 1500 },
+        "origin": { "type": "string", "maxLength": 120 },
+        "deliveryEstimate": { "type": "string", "maxLength": 120 },
+        "hiddenByAdmin": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sellerId", "sellerOwnerUid", "name", "category", "subcategory", "pricePKR", "stockCount", "inStock"]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Buyer checkout order with server-verified PKR totals, delivery address, payment status, COD settlement, and commission ledger fields.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "buyerUid": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Out for Delivery", "Delivered", "Cancelled", "Returned"]
+        },
+        "city": { "type": "string", "maxLength": 64 },
+        "area": { "type": "string", "maxLength": 80 },
+        "streetAddress": { "type": "string", "maxLength": 240 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "jazzcash", "card"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending COD", "Paid", "Refunded"] },
+        "paymentRef": { "type": "string", "maxLength": 128 },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "subtotalPKR": { "type": "number" },
+        "discountPKR": { "type": "number" },
+        "shippingPKR": { "type": "number" },
+        "totalPKR": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commissionPKR": { "type": "number" },
+        "originalCommissionPKR": { "type": "number" },
+        "reversedCommissionPKR": { "type": "number" },
+        "commissionStatus": { "type": "string", "enum": ["Pending", "Earned", "Paid", "Reversed"] },
+        "commissionPaidAt": { "type": "string", "maxLength": 40 },
+        "commissionPayoutRef": { "type": "string", "maxLength": 128 },
+        "commissionPaidBy": { "type": "string", "maxLength": 120 },
+        "codSettlementStatus": { "type": "string", "enum": ["Not Applicable", "Pending Collection", "Settled", "Cancelled"] },
+        "codCourierRef": { "type": "string", "maxLength": 128 },
+        "codCollectedAmountPKR": { "type": "number" },
+        "codSettledAt": { "type": "string", "maxLength": 40 },
+        "codVerifiedBy": { "type": "string", "maxLength": 120 },
+        "pointsUsed": { "type": "number" },
+        "pointsEarned": { "type": "number" },
+        "items": { "type": "array" },
+        "sellerIds": { "type": "array" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "buyerUid", "buyerName", "status", "city", "area", "paymentMethod", "totalPKR", "commissionPKR", "items"]
+    },
+    "VendorSubOrder": {
+      "title": "VendorSubOrder",
+      "description": "Seller-scoped fulfillment slice generated atomically at checkout for multi-vendor dispatch and payout settlement.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 96, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 64 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerOwnerUid": { "type": "string", "maxLength": 128 },
+        "buyerUid": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 32 },
+        "city": { "type": "string", "maxLength": 64 },
+        "area": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Out for Delivery", "Delivered", "Cancelled", "Returned"]
+        },
+        "paymentMethod": { "type": "string", "enum": ["cod", "jazzcash", "card"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending COD", "Paid", "Refunded"] },
+        "paymentRef": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" },
+        "subtotalPKR": { "type": "number" },
+        "commissionRate": { "type": "number" },
+        "commissionPKR": { "type": "number" },
+        "originalCommissionPKR": { "type": "number" },
+        "reversedCommissionPKR": { "type": "number" },
+        "netPayoutPKR": { "type": "number" },
+        "commissionStatus": { "type": "string", "enum": ["Pending", "Earned", "Paid", "Reversed"] },
+        "commissionPaidAt": { "type": "string", "maxLength": 40 },
+        "commissionPayoutRef": { "type": "string", "maxLength": 128 },
+        "codSettlementStatus": { "type": "string", "enum": ["Not Applicable", "Pending Collection", "Settled", "Cancelled"] },
+        "codCourierRef": { "type": "string", "maxLength": 128 },
+        "codSettledAt": { "type": "string", "maxLength": 40 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "sellerId", "sellerOwnerUid", "buyerUid", "status", "subtotalPKR", "commissionPKR", "netPayoutPKR"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Verified buyer rating and review for a marketplace product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "buyerUid": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "buyerCity": { "type": "string", "maxLength": 64 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 1000 },
+        "date": { "type": "string", "maxLength": 32 },
+        "verifiedPurchase": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "buyerUid", "buyerName", "rating", "comment"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Admin-managed marketplace voucher code.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 240 },
+        "type": { "type": "string", "enum": ["percent", "fixed", "shipping"] },
+        "value": { "type": "number" },
+        "minOrderPKR": { "type": "number" },
+        "active": { "type": "boolean" },
+        "isDemo": { "type": "boolean" }
+      },
+      "required": ["code", "title", "type", "value", "minOrderPKR", "active"]
+    },
+    "ReturnRequest": {
+      "title": "ReturnRequest",
+      "description": "Buyer return and refund request tied to an existing order.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "orderId": { "type": "string", "maxLength": 64 },
+        "buyerUid": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 200 },
+        "reason": { "type": "string", "maxLength": 160 },
+        "refundMethod": { "type": "string", "enum": ["Wallet Credit", "JazzCash / Easypaisa", "Bank Transfer"] },
+        "amountPKR": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending Review", "Approved", "Refunded", "Rejected"] },
+        "date": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "buyerUid", "productName", "reason", "refundMethod", "amountPKR", "status"]
+    },
+    "ReportDispute": {
+      "title": "ReportDispute",
+      "description": "Buyer protection report against a product or seller moderated by Admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "targetType": { "type": "string", "enum": ["product", "seller", "order"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "targetName": { "type": "string", "maxLength": 160 },
+        "reason": { "type": "string", "maxLength": 160 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["Open", "Investigating", "Resolved", "Dismissed"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "targetType", "targetId", "targetName", "reason", "reporterUid", "status"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Customer-to-seller messaging thread header.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 160 },
+        "sellerId": { "type": "string", "maxLength": 128 },
+        "sellerName": { "type": "string", "maxLength": 120 },
+        "sellerOwnerUid": { "type": "string", "maxLength": 128 },
+        "buyerUid": { "type": "string", "maxLength": 128 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sellerId", "sellerOwnerUid", "buyerUid"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a customer-to-seller thread.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "sender": { "type": "string", "enum": ["buyer", "seller"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "timestamp": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "sender", "text", "timestamp"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Admin-controlled marketplace configuration including commission rate and initial seed flag.",
+      "type": "object",
+      "properties": {
+        "commissionRate": { "type": "number" },
+        "freeShippingThresholdPKR": { "type": "number" },
+        "standardShippingPKR": { "type": "number" },
+        "seeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionRate", "freeShippingThresholdPKR", "standardShippingPKR", "seeded"]
+    },
+    "BusinessExpense": {
+      "title": "BusinessExpense",
+      "description": "Admin-recorded marketplace operating expense persisted in Firestore for net profit calculations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Marketing & Ads", "Logistics & Packaging", "Staff & Operations", "Tech & Hosting", "Office & Misc"] },
+        "amountPKR": { "type": "number" },
+        "date": { "type": "string", "maxLength": 32 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "recordedBy": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "amountPKR", "date", "recordedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles indexed by Firebase Auth UID."
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/UserAddress" },
+      "description": "Saved Pakistan city/area delivery addresses owned by the user."
+    },
+    "/sellers/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerPublic" },
+      "description": "Public multi-vendor storefronts."
+    },
+    "/sellerPrivate/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerPrivateKyc" },
+      "description": "Restricted seller KYC CNIC/NTN and payout bank/wallet details."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Marketplace product listings across all 26 Pakistan categories."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Buyer checkout orders."
+    },
+    "/vendorOrders/{vendorOrderId}": {
+      "schema": { "$ref": "#/entities/VendorSubOrder" },
+      "description": "Seller-scoped fulfillment sub-orders split per vendor at checkout."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Product ratings and reviews."
+    },
+    "/coupons/{code}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons and shipping vouchers."
+    },
+    "/returns/{returnId}": {
+      "schema": { "$ref": "#/entities/ReturnRequest" },
+      "description": "Buyer return and refund requests."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportDispute" },
+      "description": "Buyer protection reports and disputes."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Buyer-seller messaging threads."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a buyer-seller thread."
+    },
+    "/platform/settings": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Global MARKORA commission and shipping configuration."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/BusinessExpense" },
+      "description": "Admin-only operating expenses for net profit tracking."
+    }
+  }
+}
